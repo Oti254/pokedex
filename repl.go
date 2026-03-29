@@ -1,8 +1,43 @@
 package main
 
 import (
+	"bufio"
+	"fmt"
+	"os"
 	"strings"
 )
+
+/**
+* startRepl - a simple REPL - read, eval, print, loop
+*
+* Return: Nothing
+*
+*/
+func startRepl() {
+	reader := bufio.NewScanner(os.Stdin)
+	for {
+		fmt.Print("Pokedex > ")
+		reader.Scan()
+
+		words := cleanInput(reader.Text())
+		if len(words) == 0 {
+			continue
+		}
+		
+		commandName := words[0]
+		command, exists := getCommands()[commandName]
+		if exists {
+			err := command.callback()
+			if err != nil {
+				fmt.Println(err)
+			}
+			continue
+		} else {
+			fmt.Println("Unknown command")
+			continue
+		}
+	}
+}
 
 /**
 * cleanInput - split users input into words based on whitespace
@@ -12,8 +47,35 @@ import (
 *
 */
 func cleanInput(text string) []string {
-	var clean []string
-	text = strings.TrimSpace(text)
-	clean = strings.Fields(strings.ToLower(text))
-	return clean
+	output := strings.ToLower(text)
+	words := strings.Fields(output)
+	return words
+}
+
+
+type cliCommand struct {
+	name string
+	description string
+	callback func() error
+}
+
+/**
+* getCommands - returns a map of all the possible commands
+*
+* Return: map[string]cliComand
+*
+*/
+func getCommands() map[string]cliCommand {
+	return map[string]cliCommand {
+		"help": {
+			name: "help",
+			description: "Displays a help message",
+			callback: commandHelp,
+		},
+		"exit": {
+			name: "exit",
+			description: "Exit the pokedex",
+			callback: commandExit,
+		},
+	}
 }
