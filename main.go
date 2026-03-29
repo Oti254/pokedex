@@ -16,6 +16,6 @@ func main() {
 		scanner.Scan()
 		input := scanner.Text()
 		clean := cleanInput(input)
-		fmt.Println("Your command was: %v", clean[0])
+		fmt.Printf("Your command was: %v\n", clean[0])
 	}
 }

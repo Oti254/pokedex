@@ -13,6 +13,7 @@ import (
 */
 func cleanInput(text string) []string {
 	var clean []string
-	clean = strings.Fields(text)
+	text = strings.TrimSpace(text)
+	clean = strings.Fields(strings.ToLower(text))
 	return clean
 }
