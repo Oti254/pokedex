@@ -4,11 +4,12 @@ import "fmt"
 
 /**
 * commandHelp - callback for the exit command
+* @cfg: pointer to the config struct
 * 
 * Return: error
 *
 **/
-func commandHelp() error {
+func commandHelp(cfg *config) error {
 	fmt.Println()
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage")

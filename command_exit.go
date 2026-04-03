@@ -7,11 +7,12 @@ import (
 
 /**
 * commandExit - callback for the exit command
+* @cfg: pointer to the config struct in repl
 *
 * Return: error
 *
 */
-func commandExit() error {
+func commandExit(cfg *config) error {
 	fmt.Println("Closing the Pokedex... Goodbye!")
 	os.Exit(0)
 	return nil

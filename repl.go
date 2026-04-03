@@ -5,29 +5,45 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/Oti254/pokedex/internal/pokeapi"
 )
 
+type config struct {
+	pokeapiClient    pokeapi.Client
+	nextLocationsURL *string
+	prevLocationsURL *string
+}
+
 /**
-* startRepl - a simple REPL - read, eval, print, loop
+* startRepl - a simple REPL
+* @cfg: pointer to the config struct
 *
 * Return: Nothing
 *
 */
-func startRepl() {
+func startRepl(cfg *config) {
+	// Reads from os.Stdin
 	reader := bufio.NewScanner(os.Stdin)
+	// Starting an infinite loop
 	for {
 		fmt.Print("Pokedex > ")
+		// Gets the users input as a string
 		reader.Scan()
 
+		// Cleaning the user input
 		words := cleanInput(reader.Text())
 		if len(words) == 0 {
 			continue
 		}
-		
+
+		// Capturing the first word of the input
 		commandName := words[0]
+
+		// Searching the map for the command entered
 		command, exists := getCommands()[commandName]
 		if exists {
-			err := command.callback()
+			err := command.callback(cfg)
 			if err != nil {
 				fmt.Println(err)
 			}
@@ -40,8 +56,8 @@ func startRepl() {
 }
 
 /**
-* cleanInput - split users input into words based on whitespace
-* @text - user input to be split
+* cleanInput - split user input into words based on whitespace
+* @text: user input string to be converted
 *
 * Return: []string
 *
@@ -52,30 +68,40 @@ func cleanInput(text string) []string {
 	return words
 }
 
-
+// Descriptions of the commands
 type cliCommand struct {
-	name string
+	name        string
 	description string
-	callback func() error
+	callback    func(*config) error
 }
 
 /**
-* getCommands - returns a map of all the possible commands
+* getCommands - returns a map of all the supported commands
 *
-* Return: map[string]cliComand
+* Return: map[string]cliCommand
 *
 */
 func getCommands() map[string]cliCommand {
-	return map[string]cliCommand {
+	return map[string]cliCommand{
 		"help": {
-			name: "help",
+			name:        "help",
 			description: "Displays a help message",
-			callback: commandHelp,
+			callback:    commandHelp,
+		},
+		"mapf": {
+			name:        "mapf",
+			description: "Get the next page of locations",
+			callback:    commandMapf,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "Get the previous page of locations",
+			callback:    commandMapb,
 		},
 		"exit": {
-			name: "exit",
-			description: "Exit the pokedex",
-			callback: commandExit,
+			name:        "exit",
+			description: "Exit the Pokedex",
+			callback:    commandExit,
 		},
 	}
 }
