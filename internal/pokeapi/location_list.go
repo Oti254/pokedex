@@ -22,6 +22,17 @@ func (c *Client) ListLocations(pageURL *string) (RespShallowLocations, error) {
 		url = *pageURL
 	}
 
+	// Using the cache instead of the requests
+	if val, ok := c.cache.Get(url); ok {
+		locationResp := RespShallowLocations{}
+		err := json.Unmarshal(val, &locationResp)
+		if err != nil {
+			return RespShallowLocations{}, err
+		}
+
+		return locationResp, nil
+	}
+
 	// Makes a get request
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
@@ -48,6 +59,9 @@ func (c *Client) ListLocations(pageURL *string) (RespShallowLocations, error) {
 	if err != nil {
 		return RespShallowLocations{}, err
 	}
+
+	// Adding the entry to the cache
+	c.cache.Add(url, dat)
 
 	// Return the struct of locations
 	return locationsResp, nil

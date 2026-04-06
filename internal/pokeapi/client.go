@@ -3,10 +3,13 @@ package pokeapi
 import (
 	"net/http"
 	"time"
+
+	"github.com/Oti254/pokedex/internal/pokecache"
 )
 
 // Client - creates a new client
 type Client struct {
+	cache pokecache.Cache
 	httpClient http.Client
 }
 
@@ -17,8 +20,9 @@ type Client struct {
 * Return: Client struct
 *
 */
-func NewClient(timeout time.Duration) Client {
+func NewClient(timeout, cacheInterval time.Duration) Client {
 	return Client{
+		cache: pokecache.NewCache(cacheInterval),
 		httpClient: http.Client{
 			Timeout: timeout,
 		},

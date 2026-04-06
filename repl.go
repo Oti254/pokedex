@@ -88,8 +88,8 @@ func getCommands() map[string]cliCommand {
 			description: "Displays a help message",
 			callback:    commandHelp,
 		},
-		"mapf": {
-			name:        "mapf",
+		"map": {
+			name:        "map",
 			description: "Get the next page of locations",
 			callback:    commandMapf,
 		},
