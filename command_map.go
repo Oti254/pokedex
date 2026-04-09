@@ -12,7 +12,7 @@ import (
 * Return: error
 *
 */
-func commandMapf(cfg *config) error {
+func commandMapf(cfg *config, args ...string) error {
 	// Receives a struct of RespShallowLocations as a response
 	locationsResp, err := cfg.pokeapiClient.ListLocations(cfg.nextLocationsURL)
 	if err != nil {
@@ -38,7 +38,7 @@ func commandMapf(cfg *config) error {
 * Return: error
 *
 */
-func commandMapb(cfg *config) error {
+func commandMapb(cfg *config, args ...string) error {
 	if cfg.prevLocationsURL == nil {
 		return errors.New("you're on the first page")
 	}

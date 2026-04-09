@@ -40,10 +40,17 @@ func startRepl(cfg *config) {
 		// Capturing the first word of the input
 		commandName := words[0]
 
+		// Registering multiple arguments
+		args := []string{}
+		if len(words) > 1 {
+			args = words[1:]
+		}
+
+
 		// Searching the map for the command entered
 		command, exists := getCommands()[commandName]
 		if exists {
-			err := command.callback(cfg)
+			err := command.callback(cfg, args...)
 			if err != nil {
 				fmt.Println(err)
 			}
@@ -72,7 +79,7 @@ func cleanInput(text string) []string {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*config) error
+	callback    func(*config, ...string) error
 }
 
 /**
@@ -97,6 +104,12 @@ func getCommands() map[string]cliCommand {
 			name:        "mapb",
 			description: "Get the previous page of locations",
 			callback:    commandMapb,
+		},
+
+		"explore": {
+			name: "explore <location-name>",
+			description: "Explore a location",
+			callback: commandExplore,
 		},
 		"exit": {
 			name:        "exit",

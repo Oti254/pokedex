@@ -66,4 +66,3 @@ func (c *Client) ListLocations(pageURL *string) (RespShallowLocations, error) {
 	// Return the struct of locations
 	return locationsResp, nil
 }
-
