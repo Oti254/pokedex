@@ -13,6 +13,7 @@ type config struct {
 	pokeapiClient    pokeapi.Client
 	nextLocationsURL *string
 	prevLocationsURL *string
+	caughtPokemon    map[string]pokeapi.Pokemon
 }
 
 /**
@@ -21,7 +22,7 @@ type config struct {
 *
 * Return: Nothing
 *
-*/
+ */
 func startRepl(cfg *config) {
 	// Reads from os.Stdin
 	reader := bufio.NewScanner(os.Stdin)
@@ -46,7 +47,6 @@ func startRepl(cfg *config) {
 			args = words[1:]
 		}
 
-
 		// Searching the map for the command entered
 		command, exists := getCommands()[commandName]
 		if exists {
@@ -68,7 +68,7 @@ func startRepl(cfg *config) {
 *
 * Return: []string
 *
-*/
+ */
 func cleanInput(text string) []string {
 	output := strings.ToLower(text)
 	words := strings.Fields(output)
@@ -87,7 +87,7 @@ type cliCommand struct {
 *
 * Return: map[string]cliCommand
 *
-*/
+ */
 func getCommands() map[string]cliCommand {
 	return map[string]cliCommand{
 		"help": {
@@ -106,10 +106,16 @@ func getCommands() map[string]cliCommand {
 			callback:    commandMapb,
 		},
 
+		"catch": {
+			name:        "catch <pokemon-name>",
+			description: "Attempt to catch a pokemon",
+			callback:    commandCatch,
+		},
+
 		"explore": {
-			name: "explore <location-name>",
+			name:        "explore <location-name>",
 			description: "Explore a location",
-			callback: commandExplore,
+			callback:    commandExplore,
 		},
 		"exit": {
 			name:        "exit",
